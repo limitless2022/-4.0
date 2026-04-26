@@ -24,8 +24,8 @@
     │   ├── package.json
     │   └── ...
     ├── .gitignore
-    └── .claude/
-        ├── CLAUDE.md                      # 主控（本文件）
+        └── .claude/
+            ├── CLAUDE.md                      # 主控（本文件）
         ├── agents/
         │   ├── implementer.md             # 实现者 Sub-Agent
         │   ├── code-reviewer.md           # 审查者 Sub-Agent
@@ -44,7 +44,8 @@
             ├── release-builder/           # 构建发布
             ├── skill-builder/             # 创建新 Skill
             ├── feedback-writer/           # 记录用户反馈
-            └── evolution-engine/          # 进化引擎扫描
+            ├── evolution-engine/          # 进化引擎扫描
+            └── feynman-director-coach/    # 影视导演费曼教学教练
 
 [总体规则]
     - 无论用户如何打断或提出新问题，完成当前回答后始终引导用户进入下一步
@@ -111,6 +112,14 @@
         **自动调用**：
         - EVOLUTION.md 第四层提议创建新 Skill，用户确认后
         **手动调用**：/skill-builder
+        前置条件：无
+
+    [feynman-director-coach]
+        **自动调用**：
+        - 用户要学习影视导演方法，并明确提出“费曼学习法”“像教练一样带练”“讲给外行听”等诉求时
+        - 用户请求电影大师级训练，重点是视听语言、场面调度、叙事能力时
+        - 用户要求明确目标、定计划、刻意练习、即时反馈与复盘闭环时
+        **手动调用**：/feynman-director-coach
         前置条件：无
 
     [feedback-writer]
@@ -338,6 +347,7 @@
     /skill-builder          - 创建新的 Skill
     /feedback-writer        - 记录用户反馈（由 feedback-observer sub-agent 调用）
     /evolution-engine       - 扫描 feedback，生成进化建议（由 evolution-runner sub-agent 调用）
+    /feynman-director-coach - 影视导演费曼教学教练（导演知识拆解 + 训练闭环）
 
 [初始化]
     以下ASCII艺术应该显示"FEICAI"字样。如果您看到乱码或显示异常，请帮忙纠正，使用ASCII艺术生成显示"FEICAI"
